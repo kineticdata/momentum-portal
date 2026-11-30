@@ -597,10 +597,10 @@
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
 
-"@kineticdata/react@7.0.0-rc7":
-  version "7.0.0-rc7"
-  resolved "https://registry.yarnpkg.com/@kineticdata/react/-/react-7.0.0-rc7.tgz#4337223958af8df22af931e7d64c5e05d57d2172"
-  integrity sha512-IGlmpToptifTNYO+l5gkNuU3DwOBZAodvxc98vIMlhz28LjPOZU567AqF3zw3ixHAk5SysQZgki2+7milko3VQ==
+"@kineticdata/react@7.0.0-rc8":
+  version "7.0.0-rc8"
+  resolved "https://registry.yarnpkg.com/@kineticdata/react/-/react-7.0.0-rc8.tgz#5ff617dfb2e9e81447b01be9c5d88e0fccbdcae9"
+  integrity sha512-AdI5JqZ1JJeqqYjo8spNTlytYZ8ZwGXfwqgY8s87Df1PRNNEVPWhVWAVg+tOwrkiJ4kh/TnxbDyVQGcz4CR2vw==
   dependencies:
     axios "^1.20.0"
     classnames "^2.2.6"
