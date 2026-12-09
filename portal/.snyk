@@ -29,6 +29,33 @@ ignore:
           no hydration data).
         expires: 2027-02-15T00:00:00.000Z
         created: 2026-11-17T19:22:23.000Z
+  SNYK-JS-REACTROUTER-23184466:
+    - 'react-router-dom > react-router':
+        reason: >-
+          Polynomial ReDoS in matchPath/matchRoutes trailing-slash handling,
+          fixed only in react-router 7.18.3 (and 8.3.1); there is no fixed
+          6.x, and the move to v7 is ENG-437. Declarative mode is affected, so
+          this is reachable, but only client-side: the portal is a client-only
+          SPA that matches routes in the browser (<HashRouter>), with no
+          server-side matching, so a crafted URL can only slow or hang the tab
+          of whoever opens it and cannot affect the server or other users.
+          Accepted for 7.0.0 by Matt (2026-12-09, ENG-550).
+        expires: 2027-02-15T00:00:00.000Z
+        created: 2026-12-09T16:51:33.000Z
+  SNYK-JS-REACTROUTER-23184463:
+    - 'react-router-dom > react-router':
+        reason: >-
+          Open Redirect via a tab character in redirect() paths, fixed only in
+          react-router 7.18.3 (and 8.3.1); there is no fixed 6.x, and the move
+          to v7 is ENG-437. Not reachable in the portal: the advisory affects
+          Data and Framework modes and needs an attacker-controlled redirect
+          destination, and the portal routes only in Declarative mode with
+          <HashRouter> (no createBrowserRouter/RouterProvider, no loaders or
+          actions, no redirect()), never building a navigation target from URL
+          or user input (see SNYK-JS-REACTROUTER-18313144). Checked for
+          ENG-550 against react-router-dom 6.30.6 (Matt, 2026-12-09).
+        expires: 2027-02-15T00:00:00.000Z
+        created: 2026-12-09T16:51:33.000Z
   SNYK-JS-DOMPURIFY-21460657:
     - '@toast-ui/react-editor > @toast-ui/editor > dompurify':
         reason: >-
@@ -489,4 +516,46 @@ ignore:
           ENG-438, which removes these ignores.
         expires: 2027-02-15T00:00:00.000Z
         created: 2026-11-17T19:22:23.000Z
+  SNYK-JS-DOMPURIFY-23745892:
+    - '@toast-ui/react-editor > @toast-ui/editor > dompurify':
+        reason: >-
+          @toast-ui/editor 3.2.2 (its last line; 3.2.3 still requires
+          dompurify ^2.3.3) inlines its own copy of DOMPurify 2.3.3 in every
+          dist file and never imports the dompurify package, so the dompurify
+          2.5.9 Snyk evaluates is not in the portal bundle (the build contains
+          only DOMPurify 2.3.3), no resolution or upgrade can reach the
+          shipped copy, and there is no fixed 2.x release (fixed in dompurify
+          3.5.0). The advisory needs DOMPurify's SAFE_FOR_TEMPLATES option,
+          plus a template engine (Vue or AngularJS in-DOM templates) compiling
+          the reparsed output. toast-ui's sanitizeHTML never sets
+          SAFE_FOR_TEMPLATES (it passes only ADD_TAGS, ADD_ATTR and
+          FORBID_TAGS, which forbids <form>), and the portal is React and
+          compiles no sanitized DOM as templates, so it is not reachable
+          through the Markdown widget. The older DOMPurify 2.3.3 copy's other
+          exposure is covered by the ENG-436 ignores above. Replacing the
+          editor is ENG-438, which removes these ignores. Checked for ENG-550
+          (Matt, 2026-12-09).
+        expires: 2027-02-15T00:00:00.000Z
+        created: 2026-12-09T16:51:33.000Z
+  SNYK-JS-DOMPURIFY-23401145:
+    - '@toast-ui/react-editor > @toast-ui/editor > dompurify':
+        reason: >-
+          @toast-ui/editor 3.2.2 (its last line; 3.2.3 still requires
+          dompurify ^2.3.3) inlines its own copy of DOMPurify 2.3.3 in every
+          dist file and never imports the dompurify package, so the dompurify
+          2.5.9 Snyk evaluates is not in the portal bundle (the build contains
+          only DOMPurify 2.3.3), no resolution or upgrade can reach the
+          shipped copy, and there is no fixed 2.x release (fixed in dompurify
+          3.4.18 per GHSA, 3.5.0 per Snyk). The advisory needs DOMPurify's
+          SAFE_FOR_TEMPLATES option, plus a template engine (Vue or AngularJS
+          in-DOM templates) compiling the reparsed output. toast-ui's
+          sanitizeHTML never sets SAFE_FOR_TEMPLATES (it passes only ADD_TAGS,
+          ADD_ATTR and FORBID_TAGS, which forbids <form>), and the portal is
+          React and compiles no sanitized DOM as templates, so it is not
+          reachable through the Markdown widget. The older DOMPurify 2.3.3
+          copy's other exposure is covered by the ENG-436 ignores above.
+          Replacing the editor is ENG-438, which removes these ignores.
+          Checked for ENG-550 (Matt, 2026-12-09).
+        expires: 2027-02-15T00:00:00.000Z
+        created: 2026-12-09T16:51:33.000Z
 patch: {}
